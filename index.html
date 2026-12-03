@@ -1,87 +1,40 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f7f2">
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef">
 <title>دعوت‌نامه عروسی نادیا و مجتبی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
-:root{--gold:#b79550;--gold2:#e8d9ad;--ink:#5d5549;--pearl:#fffefa}
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 10%,#fff 0,#f6f5f0 48%,#e8e9e5 100%);overflow-x:hidden}
-.snowfield{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
-.snow{position:absolute;top:-30px;color:#fff;text-shadow:0 0 7px #b8c5cc;font-size:var(--s);opacity:var(--o);animation:snowfall var(--d) linear var(--delay) infinite}
-@keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
-.glow{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;animation:glowmove 12s ease-in-out infinite alternate}
-.glow.a{background:#e8d8ae;top:8%;left:-100px}.glow.b{background:#dce7e9;bottom:5%;right:-100px;animation-delay:-5s}
-@keyframes glowmove{to{transform:translate(100px,50px) scale(1.25)}}
-.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#ffffffd9,#eef1efed);backdrop-filter:blur(8px);transition:opacity 1s,visibility 1s}
-.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro-inner{text-align:center;width:min(90vw,390px)}
-.intro-title{font-size:13px;letter-spacing:2px;color:var(--gold);margin-bottom:28px}
-.envelope{position:relative;width:min(76vw,310px);height:205px;margin:0 auto 32px;perspective:900px;filter:drop-shadow(0 22px 22px #756b5328);animation:float 3s ease-in-out infinite}
-.env-back{position:absolute;inset:0;background:linear-gradient(145deg,#f8f5e9,#e7dfc9);border:1px solid #d5c49b;border-radius:8px}
-.env-letter{position:absolute;left:8%;right:8%;bottom:8px;height:78%;background:#fffefa;border:1px solid #e6d9b8;display:grid;place-items:center;color:var(--gold);font-size:22px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);z-index:1}
-.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#e9dfc8,#d9cba9);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3}
-.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#fff8e9,#d8c69d);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform 1s ease;z-index:4}
-.seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f8e9b9,#a9823f);color:#fff;font-size:23px;box-shadow:0 3px 12px #9a7a3d66;transition:opacity .4s}
-.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
-.envelope.open .env-letter{transform:translateY(-105px);transition-delay:.45s}
-.envelope.open .seal{opacity:0}
-@keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
-.openbtn{border:1px solid #c9ad70;border-radius:40px;padding:14px 34px;background:linear-gradient(120deg,#c7a968,#a98443);color:#fff;font:500 14px Vazirmatn;box-shadow:0 9px 26px #a9844340;cursor:pointer;transition:.3s}
-.openbtn:active{transform:scale(.96)}
-.hint{font-size:11px;color:#9b927f;margin-top:18px}
-main{width:min(92vw,480px);margin:38px auto;padding:0 0 34px;opacity:0;transform:translateY(50px) scale(.96);transition:opacity 1.2s,transform 1.2s;pointer-events:none}
-main.show{opacity:1;transform:none;pointer-events:auto}
-.card{position:relative;text-align:center;overflow:hidden;border:1px solid #d9c89f;border-radius:230px 230px 28px 28px;padding:55px 28px 35px;background:linear-gradient(145deg,#fffefa,#fdfbf4);box-shadow:0 25px 80px #68604a25,inset 0 0 35px #fff}
-.card:before{content:"";position:absolute;inset:11px;border:1px solid #e1d3b1;border-radius:220px 220px 20px 20px;pointer-events:none}
-.card:after{content:"";position:absolute;top:-30%;bottom:-30%;left:-80%;width:45%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-18deg);animation:shine 5s ease-in-out 2s infinite}
-@keyframes shine{0%,55%{left:-80%}90%,100%{left:140%}}
-.kicker{font-size:11px;letter-spacing:2px;color:var(--gold);margin:10px 0 22px}
-.ornament{font-size:35px;color:var(--gold);animation:sway 4s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(8deg) scale(1.08)}}
-.copy{font-size:14px;line-height:2.5;color:#817767;margin:18px auto;max-width:310px}
-.rule{height:1px;width:75%;margin:24px auto;background:linear-gradient(90deg,transparent,#c8ad70,transparent)}
-.names{font-size:31px;color:#b18b46;font-weight:600;margin:22px 0;text-shadow:0 2px 14px #d8c28c80;animation:goldpulse 2.8s ease-in-out infinite}
-@keyframes goldpulse{50%{text-shadow:0 2px 24px #d4b76f}}
-.amp{font-family:Georgia,serif;color:#c9b17a;padding:0 8px}
-h1{font-size:27px;font-weight:500;line-height:1.9;margin:12px 0}
-.date{font-size:22px;color:#b18b46;font-weight:600;margin:14px 0}
-.meta{font-size:14px;line-height:2.4;color:#665d50}
-.details{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s,opacity .8s}
-.details.open{max-height:260px;opacity:1}
-.more{margin-top:24px;border:1px solid #d7c18d;background:#fffdf7;color:#9b793c;border-radius:30px;padding:11px 24px;font:500 13px Vazirmatn;cursor:pointer}
-.footer{font-size:11px;color:#a89c83;margin-top:25px}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="glow a"></div><div class="glow b"></div><div class="snowfield" id="snow"></div>
-<section class="intro" id="intro">
- <div class="intro-inner">
-  <div class="intro-title">یک دعوت عاشقانه در سپیدی زمستان</div>
-  <div class="envelope" id="envelope"><div class="env-back"></div><div class="env-letter">نادیا <span style="font-family:Georgia">&</span> مجتبی</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">❄</div></div>
-  <button class="openbtn" id="openBtn">گشودن دعوت‌نامه ✨</button>
-  <div class="hint">برای دیدن دعوت‌نامه لمس کنید</div>
- </div>
-</section>
-<main id="invitation"><div class="card">
- <div class="kicker">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيم</div><div class="ornament">❧</div>
- <p class="copy">با عشق و امید، آغاز فصل تازه‌ای از زندگی‌مان را جشن می‌گیریم؛<br>بودن شما، زیبایی این لحظه را کامل‌تر می‌کند.</p>
- <div class="rule"></div><div class="names">نادیا <span class="amp">&</span> مجتبی</div>
- <h1>به جشن پیوندمان<br>دعوتید</h1><div class="rule"></div>
- <div class="date">۵ بهمن ۱۴۰۵</div><div class="meta">از ساعت ۳ تا ۶ بعدازظهر<br>تالار محبوب</div>
- <button class="more" id="moreBtn">ادامه دعوت‌نامه ❄</button>
- <section class="details" id="details"><div class="rule"></div><div class="ornament">❀</div><p class="copy">قدم‌هایتان روشنی‌بخش آغاز راه ماست.<br>مشتاق دیدار شما در این شب به‌یادماندنی هستیم.</p><div class="meta">با مهر؛ نادیا و مجتبی</div></section>
- <div class="footer">یک شب، یک آغاز، یک خاطره‌ی ماندگار</div>
-</div></main>
+:root{--gold:#b39355;--ink:#51483b;--muted:#887d6b}*{box-sizing:border-box}body{margin:0;min-height:100svh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 20%,#fff 0,#f6f5f0 55%,#e7e8e4 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#b79b63 .65px,transparent .65px);background-size:23px 23px}
+.ambient{position:fixed;border-radius:50%;filter:blur(75px);pointer-events:none;opacity:.42;animation:ambient 14s ease-in-out infinite alternate}.one{width:280px;height:280px;background:#eadcb8;top:-100px;left:-100px}.two{width:300px;height:300px;background:#dce7e7;right:-130px;bottom:-80px;animation-delay:-6s}@keyframes ambient{to{transform:translate(100px,80px) scale(1.25)}}
+#particles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:12}.particle{position:absolute;top:-30px;color:#fff;text-shadow:0 0 9px #b5a16f;font-size:var(--size);opacity:var(--opacity);animation:drift var(--duration) linear var(--delay) infinite}@keyframes drift{to{transform:translate3d(var(--x),110vh,0) rotate(540deg)}}
+.intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#fffefaed,#eef0eced);backdrop-filter:blur(13px);transition:opacity 1.1s,visibility 1.1s}.intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{text-align:center;width:min(92vw,430px);animation:introIn 1.2s both}@keyframes introIn{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+.intro-kicker{font-size:11px;letter-spacing:3px;color:var(--gold);margin-bottom:26px}.envelope-wrap{position:relative;width:min(78vw,330px);height:225px;margin:0 auto 34px;perspective:1200px;filter:drop-shadow(0 28px 24px #756b5328)}.envelope{position:absolute;inset:0;animation:envelopeFloat 4s ease-in-out infinite}@keyframes envelopeFloat{50%{transform:translateY(-9px) rotate(-.6deg)}}
+.env-back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,#f9f5e9,#e7ddc5);border:1px solid #d5c49b}.env-letter{position:absolute;left:8%;right:8%;bottom:8px;height:82%;background:linear-gradient(145deg,#fff,#fffdf5);border:1px solid #e6d9b8;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--gold);font-size:25px;box-shadow:0 0 25px #c5ac7040;transition:transform 1.25s cubic-bezier(.2,.8,.2,1);z-index:1}.env-letter small{font:italic 20px Georgia;color:#c9b17a}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#eee4ce,#d8c79f);clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%);z-index:3}.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#fff9e9,#d6c398);clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:top;transition:transform 1.1s ease;z-index:4}.seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f7e9c2,#a47d3e);color:#fff;font-size:24px;border:2px solid #f3e5bf;box-shadow:0 4px 18px #92723c70;transition:opacity .4s,transform .6s}.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}.envelope.open .env-letter{transform:translateY(-115px);transition-delay:.45s}.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.openbtn{border:1px solid #c9ad70;border-radius:50px;padding:14px 36px;background:linear-gradient(120deg,#c7a968,#a98443);color:#fff;font:500 14px Vazirmatn;box-shadow:0 10px 28px #a9844345;cursor:pointer;transition:transform .3s,box-shadow .3s}.openbtn:hover{transform:translateY(-3px);box-shadow:0 15px 32px #a9844360}.hint{font-size:11px;color:#a49a87;margin-top:18px}
+main{width:min(94vw,520px);margin:34px auto;padding:0 0 45px;opacity:0;transform:translateY(55px) scale(.96);transition:opacity 1.3s,transform 1.3s;pointer-events:none}main.show{opacity:1;transform:none;pointer-events:auto}
+.card{position:relative;text-align:center;overflow:hidden;border:1px solid #d4bd87;border-radius:260px 260px 24px 24px;padding:57px 30px 38px;background:linear-gradient(145deg,#fffefa,#fffdf7 58%,#f9f5e9);box-shadow:0 28px 85px #655b4628,inset 0 0 42px #fff;isolation:isolate}.card:before{content:"";position:absolute;inset:12px;border:1px solid #e3d5b5;border-radius:250px 250px 17px 17px;pointer-events:none;z-index:-1}.card:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-85%;width:48%;background:linear-gradient(90deg,transparent,#fff9 48%,#fff 50%,#fff9 52%,transparent);transform:skewX(-18deg);animation:cardShine 7s ease-in-out 2s infinite;pointer-events:none}@keyframes cardShine{0%,55%{left:-85%}88%,100%{left:145%}}
+.corner{position:absolute;color:#c8ad70;font-size:25px;opacity:.8}.tl{top:29px;left:32px}.tr{top:29px;right:32px}.bl{bottom:24px;left:32px}.br{bottom:24px;right:32px}.kicker{font-size:11px;letter-spacing:2px;color:var(--gold);margin:12px 0 19px;animation:rise .8s .2s both}
+.crest{width:86px;height:86px;margin:0 auto 14px;display:grid;place-items:center;position:relative;color:var(--gold);font-size:40px}.crest:before,.crest:after{content:"";position:absolute;inset:5px;border:1px solid #d8c394;border-radius:50%;animation:crestPulse 5s ease-in-out infinite}.crest:after{inset:-3px;border-style:dashed;opacity:.6;animation:spin 35s linear infinite}@keyframes crestPulse{50%{transform:scale(1.08);opacity:.5}}@keyframes spin{to{transform:rotate(360deg)}}
+.copy{font-size:13px;line-height:2.5;color:var(--muted);margin:15px auto;max-width:330px;animation:rise .8s .4s both}.divider{display:flex;align-items:center;gap:12px;width:78%;margin:23px auto;color:#c2a66a;font-size:12px}.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c7ad73)}.divider:after{transform:scaleX(-1)}
+.names{font-size:34px;color:#ae8844;font-weight:600;margin:22px 0 13px;text-shadow:0 2px 15px #d8c28c80;animation:goldGlow 3s ease-in-out infinite,rise .9s .6s both}@keyframes goldGlow{50%{text-shadow:0 2px 25px #d4b76f}}.amp{font:italic 27px Georgia;color:#c9b17a;padding:0 8px}h1{font-size:27px;font-weight:400;line-height:1.9;margin:10px 0;animation:rise .9s .8s both}
+.datebox{display:inline-block;margin:4px auto 13px;padding:10px 25px;border-top:1px solid #d7c18d;border-bottom:1px solid #d7c18d;color:#ae8844;font-size:23px;font-weight:600;animation:rise .9s 1s both}.meta{font-size:14px;line-height:2.5;color:#665d50;animation:rise .9s 1.1s both}.venue-icon{font-size:18px;color:#b79550;margin-left:5px}
+.more{margin-top:24px;border:1px solid #d7c18d;background:linear-gradient(135deg,#fffefa,#f5efdf);color:#9b793c;border-radius:30px;padding:11px 26px;font:500 13px Vazirmatn;cursor:pointer;transition:.3s}.more:hover{background:#f1e7cd;transform:translateY(-2px)}.details{max-height:0;opacity:0;overflow:hidden;transition:max-height 1.1s,opacity .8s}.details.open{max-height:260px;opacity:1}.footer{font-size:11px;color:#a89c83;margin-top:26px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@media(max-height:700px){main{margin-top:15px}.card{padding-top:43px}.crest{width:65px;height:65px;font-size:31px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="ambient one"></div><div class="ambient two"></div><div id="particles"></div>
+<section class="intro" id="intro"><div class="intro-inner"><div class="intro-kicker">A WINTER WEDDING INVITATION</div>
+<div class="envelope-wrap"><div class="envelope" id="envelope"><div class="env-back"></div><div class="env-letter"><span>نادیا</span><small>&</small><span>مجتبی</span></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">❄</div></div></div>
+<button class="openbtn" id="openBtn">گشودن دعوت‌نامه ✧</button><div class="hint">برای آغاز این روایت عاشقانه لمس کنید</div></div></section>
+<main id="invitation"><article class="card"><span class="corner tl">❧</span><span class="corner tr">❧</span><span class="corner bl">❧</span><span class="corner br">❧</span>
+<div class="kicker">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيم</div><div class="crest">❦</div>
+<p class="copy">به نام عشق؛<br>با شوق آغاز فصلی تازه از زندگی‌مان،<br>حضور گرم شما را در جشن پیوندمان گرامی می‌داریم.</p>
+<div class="divider">✦</div><div class="names">نادیا <span class="amp">&</span> مجتبی</div><h1>به جشن پیوندمان<br>دعوتید</h1><div class="divider">✧</div>
+<div class="datebox">۵ بهمن ۱۴۰۵</div><div class="meta"><span class="venue-icon">◷</span> از ساعت ۳ تا ۶ بعدازظهر<br><span class="venue-icon">⌖</span> تالار محبوب</div>
+<button class="more" id="moreBtn">ادامه دعوت‌نامه ✧</button><section class="details" id="details"><div class="divider">❀</div><p class="copy">قدم‌هایتان روشنی‌بخش آغاز راه ماست.<br>مشتاق دیدار شما در این شب به‌یادماندنی هستیم.</p><div class="meta">با مهر؛ نادیا و مجتبی</div></section><div class="footer">یک شب، یک آغاز، یک خاطره‌ی ماندگار</div></article></main>
 <script>
-const snow=document.getElementById('snow');
-for(let i=0;i<75;i++){const f=document.createElement('span');f.className='snow';f.textContent=['❄','✧','•'][i%3];f.style.left=Math.random()*100+'%';f.style.setProperty('--s',(7+Math.random()*15)+'px');f.style.setProperty('--o',(.35+Math.random()*.6));f.style.setProperty('--d',(7+Math.random()*12)+'s');f.style.setProperty('--delay',(-Math.random()*18)+'s');f.style.setProperty('--drift',(Math.random()*160-80)+'px');snow.appendChild(f)}
-document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('envelope').classList.add('open');setTimeout(()=>{document.getElementById('intro').classList.add('hide');document.getElementById('invitation').classList.add('show')},1250)});
-document.getElementById('moreBtn').addEventListener('click',()=>{const d=document.getElementById('details');d.classList.toggle('open');document.getElementById('moreBtn').textContent=d.classList.contains('open')?'بستن ❄':'ادامه دعوت‌نامه ❄'});
-</script>
-</body>
-</html>
+const field=document.getElementById('particles');for(let i=0;i<95;i++){const p=document.createElement('span');p.className='particle';p.textContent=['❄','✧','·','✦'][i%4];p.style.left=Math.random()*100+'%';p.style.setProperty('--size',(6+Math.random()*14)+'px');p.style.setProperty('--opacity',(.25+Math.random()*.65));p.style.setProperty('--duration',(8+Math.random()*15)+'s');p.style.setProperty('--delay',(-Math.random()*20)+'s');p.style.setProperty('--x',(Math.random()*180-90)+'px');field.appendChild(p)}
+document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('openBtn').disabled=true;document.getElementById('envelope').classList.add('open');setTimeout(()=>{document.getElementById('intro').classList.add('hide');document.getElementById('invitation').classList.add('show');window.scrollTo({top:0,behavior:'smooth'})},1450)});
+document.getElementById('moreBtn').addEventListener('click',()=>{const d=document.getElementById('details');d.classList.toggle('open');document.getElementById('moreBtn').textContent=d.classList.contains('open')?'بستن ✧':'ادامه دعوت‌نامه ✧'});
+</script></body></html>
