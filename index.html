@@ -61,7 +61,7 @@ h1{font-size:clamp(34px,9vw,54px);font-weight:500;line-height:1.55;margin:10px 0
  </div>
 </div>
 <div class="petals" id="petals"></div>
-<button class="music" id="music" aria-label="موسیقی" title="موسیقی">♫</button>
+
 <main class="wrap"><article class="card">
  <div class="ornament">✦ ❧ ✦</div>
  <div class="kicker">به نام عشق و آغاز یک زندگی</div>
@@ -85,5 +85,5 @@ const intro=document.getElementById('intro'), opener=document.getElementById('op
 function openCard(){opener.classList.add('open');setTimeout(()=>{intro.classList.add('hide');rainPetals()},750)}
 opener.addEventListener('click',openCard);opener.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
 function rainPetals(){const root=document.getElementById('petals');for(let i=0;i<24;i++){setTimeout(()=>{const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(5+Math.random()*6)+'s';p.style.animationDelay=(Math.random()*1.5)+'s';root.appendChild(p);setTimeout(()=>p.remove(),12000)},i*130)}}
-document.getElementById('music').addEventListener('click',()=>{alert('برای افزودن موسیقی دلخواه، فایل آهنگ را بعداً به پروژه اضافه می‌کنیم.');});
+
 </script></body></html>
