@@ -3,40 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7eee9">
+<meta name="theme-color" content="#fffaf5">
 <title>دعوت‌نامه عروسی نادیا و مجتبی</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
-:root{--ink:#463b39;--rose:#b77e78;--paper:#fffaf6;--gold:#b99a69}
+:root{--ink:#57483f;--paper:#fffdf9;--rose:#c58d82;--gold:#bd9958;--gold2:#e8d5a5}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 15%,#f2dfd8,transparent 35%),linear-gradient(135deg,#f8efeb,#eee1da);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);display:grid;place-items:center;overflow-x:hidden}
-.wrap{width:min(92vw,440px);padding:22px 0}
-.card{position:relative;min-height:650px;background:var(--paper);border:1px solid #e8d8ca;border-radius:230px 230px 28px 28px;padding:62px 28px 34px;text-align:center;box-shadow:0 24px 70px #76594b25;overflow:hidden}
-.card:before{content:"";position:absolute;inset:12px;border:1px solid #dfc7b1;border-radius:220px 220px 20px 20px;pointer-events:none}
-.eyebrow{letter-spacing:3px;color:var(--gold);font-size:11px;margin:12px 0 24px}
-.ornament{color:var(--rose);font-size:30px;line-height:1}
-h1{font-size:30px;font-weight:500;line-height:1.7;margin:16px 0 4px}
-.names{font-size:25px;color:var(--rose);font-weight:500;margin:20px 0}
-.amp{font-family:Georgia,serif;font-size:23px;color:var(--gold);padding:0 8px}
-.copy{font-size:14px;line-height:2.4;color:#766764;margin:16px auto;max-width:290px}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#d8c0aa,transparent);margin:24px auto;width:72%}
-.date{font-size:20px;color:var(--rose);font-weight:500;margin:12px 0}
-.meta{font-size:14px;line-height:2.2;color:#655653}
-button{border:0;background:var(--rose);color:white;border-radius:30px;padding:13px 28px;font:500 14px Vazirmatn,Tahoma;cursor:pointer;margin-top:24px;box-shadow:0 8px 20px #b77e7840;transition:.25s}
-button:hover{transform:translateY(-2px);background:#a96d68}
-.details{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s ease,opacity .7s ease}
-.details.open{max-height:280px;opacity:1}
-.footer{font-size:11px;color:#a38b7b;margin-top:25px}
-.petal{position:fixed;top:-30px;width:12px;height:17px;border-radius:80% 10% 80% 10%;background:#dba9a1;opacity:.65;transform:rotate(35deg);animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translate3d(80px,110vh,0) rotate(620deg)}}
-.glow{position:absolute;width:150px;height:150px;border-radius:50%;background:#f4e2dc;filter:blur(35px);opacity:.5;top:15px;left:-65px}
-@media(max-height:760px){.card{min-height:600px;padding-top:45px}}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 5%,#fff 0,#f8eee5 55%,#ead9ca 100%);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);display:grid;place-items:center;overflow-x:hidden}
+.wrap{width:min(94vw,480px);padding:24px 0;perspective:1200px}
+.card{position:relative;min-height:690px;background:linear-gradient(145deg,#fffefa,#fff9f1);border:1px solid #e6d3ad;border-radius:230px 230px 30px 30px;padding:58px 28px 34px;text-align:center;box-shadow:0 25px 80px #80604425, inset 0 0 35px #fff;overflow:hidden;isolation:isolate;animation:cardArrive 1.2s cubic-bezier(.2,.8,.2,1) both}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #d9bd83;border-radius:220px 220px 22px 22px;pointer-events:none;z-index:-1}
+.card:after{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(110deg,transparent 42%,#fff9 49%,#fff 50%,#fff9 51%,transparent 58%);transform:translateX(-100%) rotate(12deg);animation:sheen 7s ease-in-out 2s infinite;pointer-events:none;z-index:3}
+@keyframes cardArrive{from{opacity:0;transform:translateY(45px) rotateX(10deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sheen{0%,55%{transform:translateX(-100%) rotate(12deg)}85%,100%{transform:translateX(100%) rotate(12deg)}}
+.eyebrow{letter-spacing:2px;color:var(--gold);font-size:11px;margin:12px 0 24px;animation:fadeUp 1s .3s both}
+.ornament{color:var(--gold);font-size:34px;line-height:1;animation:float 4s ease-in-out infinite}
+h1{font-size:29px;font-weight:500;line-height:1.8;margin:14px 0 4px;animation:fadeUp 1s .6s both}
+.names{font-size:29px;color:var(--gold);font-weight:600;margin:22px 0;text-shadow:0 2px 12px #d8bd7a55;animation:nameGlow 3s ease-in-out infinite}
+.amp{font-family:Georgia,serif;font-size:25px;color:var(--rose);padding:0 8px}
+.copy{font-size:14px;line-height:2.4;color:#806e63;margin:16px auto;max-width:300px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#d5b978,transparent);margin:23px auto;width:75%;position:relative}
+.rule:after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffaf4;color:var(--gold);padding:0 9px;font-size:12px}
+.date{font-size:21px;color:var(--rose);font-weight:600;margin:14px 0;animation:fadeUp 1s .9s both}
+.meta{font-size:14px;line-height:2.3;color:#66564d}
+button{position:relative;z-index:5;border:1px solid #d9bd83;background:linear-gradient(135deg,#d9bd83,#b48a49);color:white;border-radius:35px;padding:14px 30px;font:500 14px Vazirmatn,Tahoma;cursor:pointer;margin-top:25px;box-shadow:0 9px 24px #b48a4940;transition:.3s;overflow:hidden}
+button:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#fff8,transparent);transform:translateX(-120%);animation:buttonShine 3.5s infinite}
+@keyframes buttonShine{to{transform:translateX(120%)}}
+button:hover{transform:translateY(-3px) scale(1.03)}
+.details{max-height:0;opacity:0;overflow:hidden;transform:translateY(15px);transition:max-height 1.2s ease,opacity .8s ease,transform .8s ease}
+.details.open{max-height:300px;opacity:1;transform:translateY(0)}
+.footer{font-size:11px;color:#a38b7b;margin-top:27px}
+.petal{position:fixed;top:-35px;width:13px;height:19px;border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#f3d9d2,#c98f85);opacity:.7;transform:rotate(35deg);animation:fall linear infinite;pointer-events:none;z-index:8}
+@keyframes fall{to{transform:translate3d(90px,110svh,0) rotate(680deg)}}
+.spark{position:fixed;width:5px;height:5px;border-radius:50%;background:#d7b76f;box-shadow:0 0 12px 3px #e6ce91aa;pointer-events:none;animation:twinkle 3s ease-in-out infinite;z-index:0}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:.9;transform:scale(1.5)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes nameGlow{0%,100%{text-shadow:0 2px 8px #d8bd7a30}50%{text-shadow:0 2px 20px #d8bd7aaa}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:760px){.card{min-height:620px;padding-top:42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <main class="card">
-  <div class="glow"></div>
   <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيم</div>
   <div class="ornament">❧</div>
   <p class="copy">با عشق و امید، آغاز فصل تازه‌ای از زندگی‌مان را جشن می‌گیریم؛<br>بودن شما، زیبایی این لحظه را کامل‌تر می‌کند.</p>
@@ -46,7 +56,7 @@ button:hover{transform:translateY(-2px);background:#a96d68}
   <div class="rule"></div>
   <div class="date">۵ بهمن ۱۴۰۵</div>
   <div class="meta">از ساعت ۳ تا ۶ بعدازظهر<br>تالار محبوب</div>
-  <button id="openBtn" type="button">باز کردن دعوت‌نامه ✨</button>
+  <button id="openBtn" type="button">نمایش ادامه دعوت‌نامه ✨</button>
   <section class="details" id="details">
     <div class="rule"></div>
     <div class="ornament">❀</div>
@@ -57,9 +67,10 @@ button:hover{transform:translateY(-2px);background:#a96d68}
  </main>
 </div>
 <script>
-const btn=document.getElementById('openBtn'), details=document.getElementById('details');
-btn.addEventListener('click',()=>{details.classList.toggle('open');btn.textContent=details.classList.contains('open')?'بستن ✨':'باز کردن دعوت‌نامه ✨';});
-for(let i=0;i<18;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(9+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.opacity=(.25+Math.random()*.5);document.body.appendChild(p);}
+const btn=document.getElementById('openBtn'),details=document.getElementById('details');
+btn.addEventListener('click',()=>{details.classList.toggle('open');btn.textContent=details.classList.contains('open')?'بستن ✨':'نمایش ادامه دعوت‌نامه ✨';});
+for(let i=0;i<24;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(8+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.opacity=(.2+Math.random()*.55);document.body.appendChild(p);}
+for(let i=0;i<28;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2+Math.random()*3)+'s';document.body.appendChild(s);}
 </script>
 </body>
 </html>
