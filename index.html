@@ -86,6 +86,24 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
 .envelope-rose.r1{left:-9%;transform:rotate(-25deg)}.envelope-rose.r2{right:-9%;transform:rotate(25deg)}
 @media(max-height:650px){.envelope{height:195px}.envelope-stage{transform:scale(.88)}}
 @media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-letter,.envelope-intro,.page,.actions{transition-duration:.01ms!important}}
+
+/* Guest RSVP */
+.rsvp-wrap{width:min(100%,365px);margin:28px auto 0}
+.rsvp-button{border:1px solid #b79661;background:linear-gradient(135deg,#fffdf8,#f0e5d2);color:#8b6a37;border-radius:3px;padding:13px 25px;font:500 14px Vazirmatn,sans-serif;box-shadow:0 5px 16px #80623a18;cursor:pointer}
+.rsvp-button:active{transform:scale(.98)}
+.rsvp-modal{position:fixed;inset:0;z-index:1100;background:#20180f80;display:none;place-items:center;padding:20px;backdrop-filter:blur(4px)}
+.rsvp-modal.show{display:grid}
+.rsvp-card{width:min(100%,390px);background:linear-gradient(145deg,#fffefa,#f5eddf);border:1px solid #c7a977;padding:28px 22px;position:relative;box-shadow:0 20px 60px #0004;text-align:center}
+.rsvp-card:before{content:"";position:absolute;inset:7px;border:1px solid #e1d1b3;pointer-events:none}
+.rsvp-card h3{font:500 27px 'Noto Nastaliq Urdu',serif;color:#987748;margin:0 0 8px;line-height:2}
+.rsvp-card p{font-size:12px;color:#777;margin:0 0 18px}
+.rsvp-card input{display:block;width:100%;margin:10px 0;padding:13px 12px;border:1px solid #d8c8aa;background:#fffdf9;border-radius:2px;font:14px Vazirmatn,sans-serif;text-align:right;outline-color:#b79661}
+.rsvp-submit,.rsvp-close{font:13px Vazirmatn,sans-serif;padding:11px 18px;cursor:pointer;border-radius:2px}
+.rsvp-submit{width:100%;border:1px solid #a98751;background:#a98751;color:white;margin-top:8px}
+.rsvp-close{position:absolute;left:13px;top:10px;border:0;background:transparent;color:#8c806e;font-size:20px;padding:2px 8px}
+.rsvp-status{min-height:24px;margin-top:12px!important;color:#8b6a37!important}
+.rsvp-honey{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
 </style>
 </head>
 <body>
@@ -133,8 +151,30 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
 <div class="detail-box"><p class="detail-label">مکان برگزاری جشن</p><p class="detail-value venue">تالار محبوب</p><p class="detail-label">یزد</p></div>
 <p style="margin-top:24px">چشم‌انتظار دیدار روی ماهتان هستیم.</p>
 <p>با مهر، نادیا و مجتبی</p>
+
+<div class="rsvp-wrap">
+  <button class="rsvp-button" id="rsvpOpen" type="button">دعوت را می‌پذیرم</button>
+</div>
+
 </section>
 </main>
+
+<div class="rsvp-modal" id="rsvpModal" aria-hidden="true">
+  <div class="rsvp-card" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
+    <button class="rsvp-close" id="rsvpClose" type="button" aria-label="بستن">×</button>
+    <h3 id="rsvpTitle">چه افتخاری از این بالاتر</h3>
+    <p>لطفاً نام و نام خانوادگی خود را وارد کنید.</p>
+    <form id="rsvpForm" method="post" target="rsvpFrame">
+      <input name="firstName" type="text" autocomplete="given-name" maxlength="60" placeholder="نام" required>
+      <input name="lastName" type="text" autocomplete="family-name" maxlength="80" placeholder="نام خانوادگی" required>
+      <div class="rsvp-honey" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="rsvp-submit" id="rsvpSubmit" type="submit">ثبت و ارسال پاسخ</button>
+    </form>
+    <p class="rsvp-status" id="rsvpStatus" role="status"></p>
+  </div>
+</div>
+<iframe name="rsvpFrame" id="rsvpFrame" title="ارسال پاسخ دعوت" style="display:none"></iframe>
+
 <nav class="actions" aria-label="پیمایش دعوت‌نامه">
 
 <a class="nav-btn" href="#top" aria-label="ابتدای کارت"><svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 10v10h12V10"/></svg></a>
@@ -148,6 +188,30 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
 
 (()=>{const audio=document.getElementById('weddingMusic');if(!audio)return;audio.volume=1;audio.muted=false;audio.preload='auto';audio.load();const playFromGesture=()=>{audio.muted=false;audio.volume=1;const result=audio.play();if(result&&result.catch)result.catch(()=>{});};const events=['pointerdown','pointerup','touchend','click','keydown'];events.forEach(name=>{window.addEventListener(name,playFromGesture,{capture:true,passive:true});});document.addEventListener('visibilitychange',()=>{if(!document.hidden)playFromGesture();});})();
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<17;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(12+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*90-45)+'px');document.body.appendChild(p)}})();
+
+(()=> {
+ const WEB_APP_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+ const modal=document.getElementById('rsvpModal'), openBtn=document.getElementById('rsvpOpen'), closeBtn=document.getElementById('rsvpClose');
+ const form=document.getElementById('rsvpForm'), frame=document.getElementById('rsvpFrame'), status=document.getElementById('rsvpStatus'), submit=document.getElementById('rsvpSubmit');
+ if(!modal||!form)return;
+ openBtn.addEventListener('click',()=>{modal.classList.add('show');modal.setAttribute('aria-hidden','false');});
+ const close=()=>{modal.classList.remove('show');modal.setAttribute('aria-hidden','true');};
+ closeBtn.addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ let sending=false;
+ form.addEventListener('submit',e=>{
+   if(WEB_APP_URL.includes('PASTE_GOOGLE')){e.preventDefault();status.textContent='اتصال ثبت پاسخ هنوز راه‌اندازی نشده است.';return;}
+   if(sending){e.preventDefault();return;}
+   form.action=WEB_APP_URL;sending=true;submit.disabled=true;submit.textContent='در حال ارسال…';status.textContent='لطفاً چند لحظه صبر کنید…';
+ });
+ frame.addEventListener('load',()=>{
+   if(!sending)return;
+   sending=false;submit.disabled=false;submit.textContent='ثبت و ارسال پاسخ';
+   status.textContent='پاسخ شما ثبت شد؛ ممنون از همراهی‌تان 🌹';
+   form.reset();
+ });
+})();
+
 </script>
 </body>
 </html>
