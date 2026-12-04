@@ -190,7 +190,7 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<17;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(12+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*90-45)+'px');document.body.appendChild(p)}})();
 
 (()=> {
- const TELEGRAM_WORKER_URL = "PASTE_CLOUDFLARE_WORKER_URL_HERE";
+ const TELEGRAM_WORKER_URL = "https://green-unit-2d6a.mojtabamacan1.workers.dev";
  const modal=document.getElementById('rsvpModal'), openBtn=document.getElementById('rsvpOpen'), closeBtn=document.getElementById('rsvpClose');
  const form=document.getElementById('rsvpForm'), status=document.getElementById('rsvpStatus'), submit=document.getElementById('rsvpSubmit');
  if(!modal||!form)return;
