@@ -96,14 +96,14 @@ body{margin:0;background:#e9e9e7;color:var(--ink);font-family:Vazirmatn,sans-ser
 </section>
 </main>
 <nav class="actions" aria-label="پیمایش دعوت‌نامه">
-<button class="nav-btn music" id="musicToggle" type="button" aria-label="پخش موسیقی" title="پخش / توقف موسیقی"><svg id="musicIcon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+
 <a class="nav-btn" href="#top" aria-label="ابتدای کارت"><svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 10v10h12V10"/></svg></a>
 <a class="nav-btn" href="#details" aria-label="اطلاعات مراسم"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></a>
 <a class="nav-btn" href="#venue" aria-label="محل مراسم"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
 </nav>
-<audio id="weddingMusic" src="01953130-efc0-11f1-9d91-edf6a5721c45_9.mp3" preload="auto" loop></audio>
+<audio id="weddingMusic" src="01953130-efc0-11f1-9d91-edf6a5721c45_9.mp3" preload="auto" autoplay playsinline loop></audio>
 <script>
-(()=>{const audio=document.getElementById('weddingMusic');const btn=document.getElementById('musicToggle');const icon=document.getElementById('musicIcon');if(audio&&btn){const draw=()=>{const on=!audio.paused;btn.classList.toggle('playing',on);btn.setAttribute('aria-label',on?'توقف موسیقی':'پخش موسیقی');icon.innerHTML=on?'<path d="M8 5v14M16 5v14"/>' : '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'};btn.addEventListener('click',async()=>{try{if(audio.paused)await audio.play();else audio.pause();draw()}catch(e){btn.title='برای پخش دوباره لمس کنید'}});audio.addEventListener('play',draw);audio.addEventListener('pause',draw)}})();
+(()=>{const audio=document.getElementById('weddingMusic');if(!audio)return;audio.volume=1;const start=()=>{if(!audio.paused)return;audio.play().catch(()=>{});};start();['pointerdown','touchstart','keydown'].forEach(eventName=>{document.addEventListener(eventName,start,{once:true,passive:true});});document.addEventListener('visibilitychange',()=>{if(!document.hidden)start();});})();
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<17;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(12+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*90-45)+'px');document.body.appendChild(p)}})();
 </script>
 </body>
