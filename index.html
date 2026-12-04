@@ -1,47 +1,94 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head>
+<html lang="fa" dir="rtl">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8eee7"><title>دعوت‌نامه نادیا و مجتبی</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Marhey:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#fbf8f1"><meta name="description" content="دعوت‌نامه جشن پیوند نادیا و مجتبی">
+<title>نادیا و مجتبی | دعوت به جشن عشق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Marhey:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} :root{--gold:#bd9655;--goldlight:#eed9a9;--ink:#70513a;--rose:#d98e96}
-body{margin:0;min-height:100vh;background:#f7eee7;color:var(--ink);font-family:Vazirmatn,serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 10% 12%,#f2d6d3 0,transparent 32%),radial-gradient(ellipse at 90% 82%,#e9d8bd 0,transparent 36%),linear-gradient(135deg,#fffaf5,#f1e4d9)}
-body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.24;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
-.stage{min-height:100svh;display:grid;place-items:center;padding:30px 12px;perspective:1600px}
-.invite{width:min(100%,560px);position:relative;padding:15px;border-radius:290px 290px 24px 24px;background:linear-gradient(135deg,#fffdf9,#d9bd8c 16%,#fff8ed 25%,#c6a66f 50%,#fff9ef 72%,#b58a4d);box-shadow:0 35px 90px #6f4a3033,0 8px 20px #6f4a3022;opacity:0;transform:translateY(45px) rotateX(7deg);animation:enter 1.3s cubic-bezier(.16,.8,.25,1) .15s forwards}
-.invite:before{content:"";position:absolute;inset:5px;border:1px solid #fff7e7;border-radius:286px 286px 20px 20px;pointer-events:none}
-.paper{position:relative;min-height:820px;overflow:hidden;text-align:center;border-radius:275px 275px 14px 14px;border:1px solid #c9a66c;background:radial-gradient(ellipse at 50% 27%,#fff 0,#fffaf5 48%,#f7e9df 100%);box-shadow:inset 0 0 0 7px #fffaf3,inset 0 0 0 8px #e6d2ad}
-.paper:before{content:"";position:absolute;inset:14px;border:1px solid #dfc79c;border-radius:260px 260px 7px 7px;pointer-events:none}
-.paper:after{content:"";position:absolute;inset:23px;border:1px solid #f0dfc0;border-radius:250px 250px 5px 5px;pointer-events:none}
-.floral{position:absolute;width:220px;height:250px;z-index:2;pointer-events:none;filter:drop-shadow(0 9px 10px #74523828);animation:flowerFloat 7s ease-in-out infinite}
-.floral.tl{top:-5px;left:-9px}.floral.tr{top:-5px;right:-9px;transform:scaleX(-1);animation-delay:-2s}.floral.bl{bottom:-5px;left:-9px;transform:scaleY(-1);animation-delay:-3s}.floral.br{bottom:-5px;right:-9px;transform:scale(-1);animation-delay:-1s}
-.content{position:relative;z-index:3;padding:100px 36px 62px}
-.eyebrow{font-size:11px;letter-spacing:5px;color:#b29260;margin:0 0 22px;opacity:0;animation:up .8s .7s forwards}
-.monogram{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;color:#b68d50;font:34px Georgia;border:1px solid #c7a46a;outline:5px solid #fffaf2;box-shadow:0 0 0 6px #ead9b9,0 8px 24px #a77c4522;animation:glow 4s infinite}
-.overline{font-size:14px;color:#a78359;margin:0 0 7px;opacity:0;animation:up .8s .95s forwards}
-h1{font-family:Marhey,Vazirmatn,serif;font-weight:500;font-size:clamp(43px,10vw,68px);line-height:1.55;margin:0;background:linear-gradient(115deg,#93672e,#e4c887 35%,#9b7138 63%,#d8b46c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 8px #b58a4522);opacity:0;animation:up 1s 1.1s forwards}
-.amp{display:block;color:#c5a06a;font:italic 25px Georgia;line-height:1.1}
-.rule{display:flex;align-items:center;justify-content:center;gap:13px;margin:18px auto;color:#c49b5b;font-size:19px}.rule:before,.rule:after{content:"";width:85px;height:1px;background:linear-gradient(90deg,transparent,#c49b5b)}
-.poem{font-size:14px;line-height:2.55;color:#80634a;margin:15px auto 28px;max-width:350px;opacity:0;animation:up .8s 1.4s forwards}
-.info{width:min(100%,370px);margin:auto;padding:21px 17px 18px;position:relative;border:1px solid #c8a46b;outline:1px solid #e8d7b6;outline-offset:5px;background:linear-gradient(135deg,#fffdf9eF,#f8eee2ed);box-shadow:0 13px 35px #98734816}
-.info:before,.info:after{content:"✦";position:absolute;color:#c7a368;background:#fff8ee;padding:0 8px;font-size:14px}.info:before{top:-10px;left:calc(50% - 13px)}.info:after{bottom:-10px;left:calc(50% - 13px)}
-.row{display:flex;justify-content:center;align-items:center;gap:12px;line-height:2.6;font-size:15px;color:#795a39}.row span:first-child{color:#bd9655;font-size:19px}
-.footer{font-size:12px;letter-spacing:1px;color:#aa895c;margin:31px 0 0;opacity:0;animation:up .8s 1.8s forwards}
-.buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid #c6a16a;border-radius:30px;padding:10px 20px;background:linear-gradient(135deg,#fff,#f0e0c7);color:#795a39;font:500 13px Vazirmatn;cursor:pointer;box-shadow:0 7px 18px #9b79451c;transition:.3s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px #9b79452c}
-.more{max-height:0;opacity:0;overflow:hidden;transition:.7s}.more.open{max-height:160px;opacity:1}.more p{font-size:13px;line-height:2.3;margin:18px 0 0}
-.petal{position:fixed;top:-35px;width:13px;height:19px;border-radius:90% 5% 90% 5%;background:linear-gradient(135deg,#fff,#d98994);opacity:.8;z-index:5;pointer-events:none;animation:fall linear infinite}.dust{position:fixed;width:4px;height:4px;border-radius:50%;background:#e5c37f;box-shadow:0 0 13px 3px #f0d79d;z-index:1;animation:twinkle 2.8s ease-in-out infinite alternate}
-@keyframes enter{to{opacity:1;transform:translateY(0) rotateX(0)}}@keyframes up{to{opacity:1;transform:translateY(0)}from{opacity:0;transform:translateY(18px)}}@keyframes flowerFloat{50%{translate:0 7px;rotate:1deg}}@keyframes glow{50%{box-shadow:0 0 0 6px #ead9b9,0 0 30px #d4ae6c88}}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg)}}@keyframes twinkle{to{opacity:1;transform:scale(1.7)}}
-@media(max-width:440px){.paper{min-height:770px}.content{padding:93px 23px 48px}.floral{width:160px;height:185px}.poem{font-size:13px}.row{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-</style></head><body><main class="stage"><article class="invite"><div class="paper">
-<svg class="floral tl" viewBox="0 0 220 250" aria-hidden="true"><defs><linearGradient id="p" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f8dedd"/><stop offset="1" stop-color="#d88f95"/></linearGradient><linearGradient id="l" x2="1" y2="1"><stop stop-color="#b4b28a"/><stop offset="1" stop-color="#526d50"/></linearGradient></defs><g stroke="#667b59" stroke-width="2" fill="none"><path d="M5 240Q42 150 100 50M35 240Q78 145 165 80M5 170Q55 145 75 110M70 180Q120 130 150 100"/></g><g fill="url(#l)" stroke="#6b805c"><ellipse cx="39" cy="158" rx="27" ry="10" transform="rotate(-35 39 158)"/><ellipse cx="73" cy="128" rx="27" ry="10" transform="rotate(28 73 128)"/><ellipse cx="119" cy="106" rx="29" ry="11" transform="rotate(-34 119 106)"/><ellipse cx="148" cy="76" rx="25" ry="10" transform="rotate(35 148 76)"/><ellipse cx="34" cy="205" rx="24" ry="9" transform="rotate(25 34 205)"/></g><g transform="translate(91 55)"><g fill="url(#p)" stroke="#d7a4a0" stroke-width="1.2"><ellipse cy="-23" rx="15" ry="29"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(36)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(72)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(108)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(144)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(180)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(216)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(252)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(288)"/><ellipse cy="-23" rx="15" ry="29" transform="rotate(324)"/></g><circle r="17" fill="#e7b6ac"/><path d="M-8 7Q-2-12 9-5Q14 7 0 11Q-9 12-8 7" fill="none" stroke="#ba7d72" stroke-width="3"/></g><g transform="translate(165 155) scale(.62)"><g fill="url(#p)" stroke="#d7a4a0"><ellipse cy="-22" rx="15" ry="28"/><ellipse cy="-22" rx="15" ry="28" transform="rotate(45)"/><ellipse cy="-22" rx="15" ry="28" transform="rotate(90)"/><ellipse cy="-22" rx="15" ry="28" transform="rotate(135)"/><ellipse cy="-22" rx="15" ry="28" transform="rotate(180)"/><ellipse cy="-22" rx="15" ry="28" transform="rotate(225)"/><ellipse cy="-22" rx="15" ry="28" transform="rotate(270)"/><ellipse cy="-22" rx="15" ry="28" transform="rotate(315)"/></g><circle r="16" fill="#f3c7c0"/></g><g fill="#fff" stroke="#d7c49c"><circle cx="23" cy="93" r="4"/><circle cx="49" cy="72" r="3"/><circle cx="130" cy="35" r="4"/><circle cx="187" cy="111" r="3"/></g></svg>
-<svg class="floral tr" viewBox="0 0 220 250" aria-hidden="true"><use href="#none"/></svg>
-<svg class="floral bl" viewBox="0 0 220 250" aria-hidden="true"><use href="#none"/></svg>
-<svg class="floral br" viewBox="0 0 220 250" aria-hidden="true"><use href="#none"/></svg>
-<div class="content"><p class="eyebrow">A CELEBRATION OF LOVE</p><div class="monogram">❀</div><p class="overline">به نام عشق و بهانه‌ی با هم بودن</p><h1>نادیا<span class="amp">&</span>مجتبی</h1><div class="rule">♡ ❀ ♡</div><p class="poem">با قلب‌هایی سرشار از عشق،<br>آغاز فصل تازه‌ای از زندگی‌مان را<br>در کنار شما جشن می‌گیریم.</p>
-<section class="info"><div class="row"><span>✧</span><b>۵ بهمن ۱۴۰۵</b><span>✧</span></div><div class="row"><span>◷</span><span>ساعت ۳ تا ۶ بعدازظهر</span></div><div class="row"><span>⌖</span><span>تالار محبوب</span></div></section><p class="footer">حضور گرمتان، زیباییِ جشن ماست</p>
-<div class="buttons"><button class="btn" id="moreBtn" aria-expanded="false">ادامه دعوت‌نامه</button><button class="btn" id="shareBtn">اشتراک‌گذاری</button></div><div class="more" id="more"><p>منتظر دیدار شما در شیرین‌ترین روز زندگی‌مان هستیم.<br>با مهر، نادیا و مجتبی</p></div></div></div></article></main>
+:root{--gold:#b58a48;--gold2:#e8d3a6;--ink:#62503a;--paper:#fffdf8;--muted:#9a8668}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Vazirmatn,sans-serif;background:#f8f5ee;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 10%,#eee5d5 0,transparent 34%),radial-gradient(ellipse at 90% 85%,#e9dfcf 0,transparent 38%),linear-gradient(145deg,#fffefa,#f3eee4)}
+body:after{content:"";position:fixed;inset:12px;z-index:-1;border:1px solid #d6bd8b;pointer-events:none}
+.stage{min-height:100svh;display:grid;place-items:center;padding:35px 14px}
+.card{width:min(100%,570px);position:relative;padding:11px;background:linear-gradient(135deg,#9b743b,#f4e4bc 18%,#b58c4c 38%,#fff5d9 54%,#a77b3f 78%,#f2dfb5);box-shadow:0 28px 90px #6b563126;border-radius:290px 290px 18px 18px;opacity:0;transform:translateY(35px) scale(.985);animation:arrive 1.25s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.card:before{content:"";position:absolute;inset:4px;border:1px solid #fff9e8;border-radius:286px 286px 15px 15px;pointer-events:none}
+.inner{position:relative;min-height:870px;overflow:hidden;text-align:center;border-radius:280px 280px 12px 12px;background:radial-gradient(ellipse at 50% 20%,#fff 0,#fffdf8 47%,#f7f0e5 100%);border:1px solid #d9c49b;box-shadow:inset 0 0 0 7px #fffdf7,inset 0 0 0 8px #e9d8b8}
+.inner:before{content:"";position:absolute;inset:15px;border:1px solid #dfcda9;border-radius:265px 265px 5px 5px;pointer-events:none}
+.inner:after{content:"✧";position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:23px;color:#c5a36b}
+.content{position:relative;z-index:2;padding:88px 34px 48px}
+.kicker{font-size:10px;letter-spacing:5px;color:#a78a5b;margin:0 0 24px}
+.seal{width:72px;height:72px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid #c5a36b;border-radius:50%;outline:5px solid #fffdf7;box-shadow:0 0 0 6px #eadbbd,0 8px 24px #a8874b20;color:#b38c4e;font:36px Georgia;background:linear-gradient(145deg,#fff,#f8f0df);animation:softglow 4s ease-in-out infinite}
+.intro{font-size:14px;color:#9c8055;margin:0 0 9px}
+h1{font-family:Marhey,Vazirmatn,serif;font-weight:500;font-size:clamp(43px,10vw,69px);line-height:1.55;margin:0;background:linear-gradient(110deg,#8c642d,#d6b36d 36%,#9b7138 66%,#e0c58c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 8px #a77c3820)}
+.amp{display:block;font:italic 24px Georgia;color:#c2a16a;line-height:1.1}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:#bd9a5c;font-size:17px;margin:17px auto}
+.ornament:before,.ornament:after{content:"";width:78px;height:1px;background:linear-gradient(90deg,transparent,#c6a66f)}
+.poem{font-size:14px;line-height:2.5;color:#806c50;margin:17px auto 28px;max-width:360px}
+.video-panel{width:min(100%,390px);margin:0 auto 28px;padding:8px;border:1px solid #c9ab72;background:linear-gradient(135deg,#fff,#f5ead5);box-shadow:0 12px 32px #8d70401b}
+.video-inner{min-height:150px;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#fbf7ed,#eee3ce);border:1px solid #e4d3b1}
+.video-mark{width:48px;height:48px;border:1px solid #c2a16a;border-radius:50%;display:grid;place-items:center;color:#aa8347;font-size:20px;margin-bottom:8px}
+.video-title{font-size:13px;color:#7f6949;margin:0}
+.video-note{font-size:11px;color:#a18d6c;margin:5px 0 0}
+video{display:none;width:100%;max-height:250px;background:#111}
+.video-panel.ready video{display:block}
+.video-panel.ready .video-placeholder{display:none}
+.details{width:min(100%,390px);margin:auto;padding:20px 14px 18px;border:1px solid #c8a66e;outline:1px solid #e9d9b8;outline-offset:5px;background:#fffdf8d9;box-shadow:0 12px 30px #90704412}
+.detail{display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;line-height:2.5;color:#705b3d}
+.detail .symbol{font-size:18px;color:#b58c4d}
+.footer{font-size:12px;color:#a1875d;margin:29px 0 0;letter-spacing:.3px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid #c2a06a;border-radius:30px;padding:10px 20px;background:linear-gradient(135deg,#fff,#f1e4cc);color:#745a35;font:500 13px Vazirmatn;cursor:pointer;box-shadow:0 6px 18px #92734418;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #9273442b}
+.extra{max-height:0;opacity:0;overflow:hidden;transition:max-height .65s,opacity .45s}
+.extra.open{max-height:120px;opacity:1}
+.extra p{font-size:13px;line-height:2.3;margin:17px 0 0}
+.snow{position:fixed;top:-12px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #d5c6a9;z-index:5;pointer-events:none;animation:snowfall linear infinite}
+.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#d7bd85;box-shadow:0 0 10px 2px #e8d8b5;z-index:1;pointer-events:none;animation:twinkle 3s ease-in-out infinite alternate}
+.corner{position:absolute;width:135px;height:135px;z-index:1;opacity:.72;pointer-events:none}
+.corner svg{width:100%;height:100%}
+.corner.a{top:0;left:0}.corner.b{top:0;right:0;transform:scaleX(-1)}.corner.c{bottom:0;left:0;transform:scaleY(-1)}.corner.d{bottom:0;right:0;transform:scale(-1)}
+@keyframes arrive{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes softglow{50%{box-shadow:0 0 0 6px #eadbbd,0 0 28px #d7b87580}}
+@keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0)}}
+@keyframes twinkle{to{opacity:1;transform:scale(1.8)}}
+@media(max-width:460px){.inner{min-height:830px}.content{padding:82px 22px 42px}.corner{width:105px;height:105px}.poem{font-size:13px}.detail{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="stage">
+<article class="card"><div class="inner">
+<div class="corner a" aria-hidden="true"><svg viewBox="0 0 140 140"><g fill="none" stroke="#b69a69" stroke-width="1.2"><path d="M4 120Q25 55 112 8M9 85Q38 72 52 25M36 116Q65 78 100 48"/></g><g fill="#e8d9bc" stroke="#b69a69"><ellipse cx="42" cy="68" rx="18" ry="7" transform="rotate(-35 42 68)"/><ellipse cx="72" cy="45" rx="17" ry="7" transform="rotate(32 72 45)"/><ellipse cx="25" cy="99" rx="16" ry="6" transform="rotate(25 25 99)"/><circle cx="106" cy="21" r="5"/></g><path d="M83 29c-12-19 8-29 17-15 9-14 29-4 17 15l-17 19z" fill="#ead6d0" stroke="#c69d8c"/></svg></div>
+<div class="corner b"><svg viewBox="0 0 140 140"><g fill="none" stroke="#b69a69" stroke-width="1.2"><path d="M4 120Q25 55 112 8M9 85Q38 72 52 25M36 116Q65 78 100 48"/></g><g fill="#e8d9bc" stroke="#b69a69"><ellipse cx="42" cy="68" rx="18" ry="7" transform="rotate(-35 42 68)"/><ellipse cx="72" cy="45" rx="17" ry="7" transform="rotate(32 72 45)"/><ellipse cx="25" cy="99" rx="16" ry="6" transform="rotate(25 25 99)"/></g><path d="M83 29c-12-19 8-29 17-15 9-14 29-4 17 15l-17 19z" fill="#ead6d0" stroke="#c69d8c"/></svg></div>
+<div class="corner c"><svg viewBox="0 0 140 140"><g fill="none" stroke="#b69a69" stroke-width="1.2"><path d="M4 120Q25 55 112 8M9 85Q38 72 52 25M36 116Q65 78 100 48"/></g><g fill="#e8d9bc" stroke="#b69a69"><ellipse cx="42" cy="68" rx="18" ry="7" transform="rotate(-35 42 68)"/><ellipse cx="72" cy="45" rx="17" ry="7" transform="rotate(32 72 45)"/><ellipse cx="25" cy="99" rx="16" ry="6" transform="rotate(25 25 99)"/></g><path d="M83 29c-12-19 8-29 17-15 9-14 29-4 17 15l-17 19z" fill="#ead6d0" stroke="#c69d8c"/></svg></div>
+<div class="corner d"><svg viewBox="0 0 140 140"><g fill="none" stroke="#b69a69" stroke-width="1.2"><path d="M4 120Q25 55 112 8M9 85Q38 72 52 25M36 116Q65 78 100 48"/></g><g fill="#e8d9bc" stroke="#b69a69"><ellipse cx="42" cy="68" rx="18" ry="7" transform="rotate(-35 42 68)"/><ellipse cx="72" cy="45" rx="17" ry="7" transform="rotate(32 72 45)"/><ellipse cx="25" cy="99" rx="16" ry="6" transform="rotate(25 25 99)"/></g><path d="M83 29c-12-19 8-29 17-15 9-14 29-4 17 15l-17 19z" fill="#ead6d0" stroke="#c69d8c"/></svg></div>
+<div class="content">
+<p class="kicker">A CELEBRATION OF LOVE</p>
+<div class="seal">❧</div>
+<p class="intro">به نام عشق و بهانه‌ی با هم بودن</p>
+<h1>نادیا<span class="amp">&</span>مجتبی</h1>
+<div class="ornament">✧ ♡ ✧</div>
+<p class="poem">با قلب‌هایی سرشار از عشق،<br>آغاز فصل تازه‌ای از زندگی‌مان را<br>در کنار شما جشن می‌گیریم.</p>
+<section class="video-panel" id="videoPanel" aria-label="ویدیوی دعوت‌نامه">
+<video id="inviteVideo" controls playsinline preload="metadata"></video>
+<div class="video-inner video-placeholder"><div><div class="video-mark">▶</div><p class="video-title">لحظه‌ای برای تماشای دعوت ما</p><p class="video-note">جایگاه ویدیوی اختصاصی نادیا و مجتبی</p></div></div>
+</section>
+<section class="details" aria-label="اطلاعات مراسم">
+<div class="detail"><span class="symbol">✧</span><b>۵ بهمن ۱۴۰۵</b><span class="symbol">✧</span></div>
+<div class="detail"><span class="symbol">◷</span><span>ساعت ۳ تا ۶ بعدازظهر</span></div>
+<div class="detail"><span class="symbol">⌖</span><span>تالار محبوب</span></div>
+</section>
+<p class="footer">حضور گرمتان، زیباترین هدیه‌ی ماست</p>
+<div class="actions"><button class="btn" id="moreBtn" aria-expanded="false">ادامه دعوت‌نامه</button><button class="btn" id="shareBtn">اشتراک‌گذاری</button></div>
+<div class="extra" id="extra"><p>منتظر دیدار شما در شیرین‌ترین روز زندگی‌مان هستیم.<br>با مهر، نادیا و مجتبی</p></div>
+</div></div></article>
+</main>
 <script>
-(()=>{const svg=document.querySelector('.floral.tl').innerHTML;document.querySelectorAll('.floral:not(.tl)').forEach((el)=>{el.innerHTML=svg});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce){for(let i=0;i<34;i++){let p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(10+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*20)+'s';p.style.setProperty('--drift',(Math.random()*180-90)+'px');document.body.appendChild(p)}for(let i=0;i<30;i++){let d=document.createElement('i');d.className='dust';d.style.left=Math.random()*100+'vw';d.style.top=Math.random()*100+'vh';d.style.animationDelay=Math.random()*4+'s';document.body.appendChild(d)}}const b=document.getElementById('moreBtn'),m=document.getElementById('more');b.onclick=()=>{let o=m.classList.toggle('open');b.textContent=o?'بستن':'ادامه دعوت‌نامه';b.setAttribute('aria-expanded',String(o))};document.getElementById('shareBtn').onclick=async()=>{let d={title:'دعوت‌نامه نادیا و مجتبی',text:'۵ بهمن ۱۴۰۵، ساعت ۳ تا ۶ بعدازظهر، تالار محبوب',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('پیوند کپی شد')}}catch(e){if(e.name!=='AbortError')alert('نشانی صفحه را کپی کنید')}}})();
-</script></body></html>
+(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce){for(let i=0;i<42;i++){const s=document.createElement('i');s.className='snow';s.style.left=Math.random()*100+'vw';s.style.opacity=(.35+Math.random()*.6).toFixed(2);s.style.width=s.style.height=(2+Math.random()*5)+'px';s.style.animationDuration=(9+Math.random()*15)+'s';s.style.animationDelay=(-Math.random()*22)+'s';s.style.setProperty('--drift',(Math.random()*130-65)+'px');document.body.appendChild(s)}for(let i=0;i<24;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=Math.random()*4+'s';document.body.appendChild(s)}}const moreBtn=document.getElementById('moreBtn'),extra=document.getElementById('extra');moreBtn.addEventListener('click',()=>{const open=extra.classList.toggle('open');moreBtn.textContent=open?'بستن':'ادامه دعوت‌نامه';moreBtn.setAttribute('aria-expanded',String(open))});document.getElementById('shareBtn').addEventListener('click',async()=>{const data={title:'دعوت‌نامه نادیا و مجتبی',text:'۵ بهمن ۱۴۰۵، ساعت ۳ تا ۶ بعدازظهر، تالار محبوب',url:location.href};try{if(navigator.share){await navigator.share(data)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);alert('پیوند دعوت‌نامه کپی شد')}else{prompt('پیوند دعوت‌نامه:',location.href)}}catch(e){if(e.name!=='AbortError')alert('برای اشتراک‌گذاری، نشانی صفحه را کپی کنید')}});const VIDEO_URL='';if(VIDEO_URL){const v=document.getElementById('inviteVideo');v.src=VIDEO_URL;document.getElementById('videoPanel').classList.add('ready')}})();
+</script>
+</body></html>
