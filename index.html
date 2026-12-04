@@ -167,7 +167,6 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
     <form id="rsvpForm" method="post" target="rsvpFrame">
       <input name="firstName" type="text" autocomplete="given-name" maxlength="60" placeholder="نام" required>
       <input name="lastName" type="text" autocomplete="family-name" maxlength="80" placeholder="نام خانوادگی" required>
-      <div class="rsvp-honey" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <button class="rsvp-submit" id="rsvpSubmit" type="submit">ثبت و ارسال پاسخ</button>
     </form>
     <p class="rsvp-status" id="rsvpStatus" role="status"></p>
@@ -212,7 +211,7 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
    try {
      const response=await fetch(TELEGRAM_WORKER_URL,{
        method:'POST',headers:{'Content-Type':'application/json'},
-       body:JSON.stringify({firstName:values.get('firstName'),lastName:values.get('lastName'),website:values.get('website')})
+       body:JSON.stringify({firstName:values.get('firstName'),lastName:values.get('lastName')})
      });
      const result=await response.json();
      if(!response.ok||!result.ok)throw new Error(result.error||'ارسال انجام نشد');
