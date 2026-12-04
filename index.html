@@ -24,7 +24,7 @@ body:after{content:"";position:fixed;inset:12px;z-index:-1;border:1px solid #d6b
 .kicker{font-size:10px;letter-spacing:5px;color:#a78a5b;margin:0 0 24px}
 .seal{width:72px;height:72px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid #c5a36b;border-radius:50%;outline:5px solid #fffdf7;box-shadow:0 0 0 6px #eadbbd,0 8px 24px #a8874b20;color:#b38c4e;font:36px Georgia;background:linear-gradient(145deg,#fff,#f8f0df);animation:softglow 4s ease-in-out infinite}
 .intro{font-size:14px;color:#9c8055;margin:0 0 9px}
-h1{font-family:'Noto Nastaliq Urdu',serif;font-weight:500;font-size:clamp(38px,9vw,59px);line-height:2.05;padding:0 0 8px;margin:0;background:linear-gradient(110deg,#8c642d,#d6b36d 36%,#9b7138 66%,#e0c58c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 8px #a77c3820)}
+.name-word{display:inline-block;opacity:0;clip-path:inset(0 0 0 100%);filter:blur(5px);animation:inkReveal 2.1s cubic-bezier(.2,.75,.2,1) forwards;position:relative;text-shadow:0 0 0 transparent}.name-word:first-child{animation-delay:.65s}.name-word:last-child{animation-delay:1.55s}.name-word:after{content:"";position:absolute;inset:8% -4%;background:linear-gradient(105deg,transparent 35%,#fff8df 49%,#fff 52%,transparent 66%);transform:translateX(-120%);mix-blend-mode:screen;pointer-events:none;animation:goldGlint 1.15s ease-out 2.4s both}@keyframes inkReveal{0%{opacity:0;clip-path:inset(0 0 0 100%);filter:blur(5px);transform:translateY(9px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;clip-path:inset(0);filter:blur(0);transform:translateY(0)}}@keyframes goldGlint{to{transform:translateX(120%)}}h1{font-family:'Noto Nastaliq Urdu',serif;font-weight:500;font-size:clamp(38px,9vw,59px);line-height:2.05;padding:0 0 8px;margin:0;background:linear-gradient(110deg,#8c642d,#d6b36d 36%,#9b7138 66%,#e0c58c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 8px #a77c3820)}
 .amp{display:block;font:italic 24px Georgia;color:#c2a16a;line-height:1.1}
 .ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:#bd9a5c;font-size:17px;margin:17px auto}
 .ornament:before,.ornament:after{content:"";width:78px;height:1px;background:linear-gradient(90deg,transparent,#c6a66f)}
@@ -57,7 +57,7 @@ video{display:none;width:100%;max-height:250px;background:#111}
 @keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0)}}
 @keyframes twinkle{to{opacity:1;transform:scale(1.8)}}
 @media(max-width:460px){.inner{min-height:830px}.content{padding:82px 22px 42px}.corner{width:105px;height:105px}.poem{font-size:13px}.detail{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}.name-word{opacity:1;clip-path:none;filter:none}}
 </style>
 </head>
 <body>
@@ -71,7 +71,7 @@ video{display:none;width:100%;max-height:250px;background:#111}
 <p class="kicker">A CELEBRATION OF LOVE</p>
 <div class="seal">❧</div>
 <p class="intro">به نام عشق و بهانه‌ی با هم بودن</p>
-<h1>نادیا<span class="amp">&</span>مجتبی</h1>
+<h1 aria-label="نادیا و مجتبی"><span class="name-word">نادیا</span><span class="amp">&</span><span class="name-word">مجتبی</span></h1>
 <div class="ornament">✧ ♡ ✧</div>
 <p class="poem">با قلب‌هایی سرشار از عشق،<br>آغاز فصل تازه‌ای از زندگی‌مان را<br>در کنار شما جشن می‌گیریم.</p>
 <section class="video-panel" id="videoPanel" aria-label="ویدیوی دعوت‌نامه">
