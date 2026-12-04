@@ -173,7 +173,7 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
     <p class="rsvp-status" id="rsvpStatus" role="status"></p>
   </div>
 </div>
-<iframe name="rsvpFrame" id="rsvpFrame" title="ارسال پاسخ دعوت" style="display:none"></iframe>
+
 
 <nav class="actions" aria-label="پیمایش دعوت‌نامه">
 
@@ -190,25 +190,39 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<17;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(12+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*90-45)+'px');document.body.appendChild(p)}})();
 
 (()=> {
- const WEB_APP_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+ const TELEGRAM_WORKER_URL = "PASTE_CLOUDFLARE_WORKER_URL_HERE";
  const modal=document.getElementById('rsvpModal'), openBtn=document.getElementById('rsvpOpen'), closeBtn=document.getElementById('rsvpClose');
- const form=document.getElementById('rsvpForm'), frame=document.getElementById('rsvpFrame'), status=document.getElementById('rsvpStatus'), submit=document.getElementById('rsvpSubmit');
+ const form=document.getElementById('rsvpForm'), status=document.getElementById('rsvpStatus'), submit=document.getElementById('rsvpSubmit');
  if(!modal||!form)return;
  openBtn.addEventListener('click',()=>{modal.classList.add('show');modal.setAttribute('aria-hidden','false');});
  const close=()=>{modal.classList.remove('show');modal.setAttribute('aria-hidden','true');};
  closeBtn.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
  let sending=false;
- form.addEventListener('submit',e=>{
-   if(WEB_APP_URL.includes('PASTE_GOOGLE')){e.preventDefault();status.textContent='اتصال ثبت پاسخ هنوز راه‌اندازی نشده است.';return;}
-   if(sending){e.preventDefault();return;}
-   form.action=WEB_APP_URL;sending=true;submit.disabled=true;submit.textContent='در حال ارسال…';status.textContent='لطفاً چند لحظه صبر کنید…';
- });
- frame.addEventListener('load',()=>{
-   if(!sending)return;
-   sending=false;submit.disabled=false;submit.textContent='ثبت و ارسال پاسخ';
-   status.textContent='پاسخ شما ثبت شد؛ ممنون از همراهی‌تان 🌹';
-   form.reset();
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(sending)return;
+   if(TELEGRAM_WORKER_URL.includes('PASTE_CLOUDFLARE')) {
+     status.textContent='اتصال تلگرام هنوز راه‌اندازی نشده است.';
+     return;
+   }
+   const values=new FormData(form);
+   sending=true;submit.disabled=true;submit.textContent='در حال ارسال…';
+   status.textContent='لطفاً چند لحظه صبر کنید…';
+   try {
+     const response=await fetch(TELEGRAM_WORKER_URL,{
+       method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({firstName:values.get('firstName'),lastName:values.get('lastName'),website:values.get('website')})
+     });
+     const result=await response.json();
+     if(!response.ok||!result.ok)throw new Error(result.error||'ارسال انجام نشد');
+     status.textContent='پاسخ شما ثبت شد؛ ممنون از همراهی‌تان 🌹';
+     form.reset();
+   } catch(error) {
+     status.textContent='ارسال پاسخ انجام نشد. لطفاً دوباره تلاش کنید.';
+   } finally {
+     sending=false;submit.disabled=false;submit.textContent='ثبت و ارسال پاسخ';
+   }
  });
 })();
 
