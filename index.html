@@ -49,9 +49,60 @@ body{margin:0;background:#e9e9e7;color:var(--ink);font-family:Vazirmatn,sans-ser
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg)}}
 @media(max-width:390px){.cover{padding-left:18px;padding-right:18px}.section{padding-left:20px;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Luxury envelope opening scene */
+body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;visibility:hidden}
+.page,.actions{transition:opacity 1.1s ease}
+.envelope-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f8f4ee 62%,#eee6dc 100%);transition:opacity 1s ease,visibility 1s ease;overflow:hidden}
+.envelope-intro:before,.envelope-intro:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #c7a66c55;border-radius:50%;pointer-events:none}
+.envelope-intro:before{top:-125px;right:-95px}.envelope-intro:after{bottom:-130px;left:-100px}
+.envelope-intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-stage{width:min(88vw,390px);text-align:center;position:relative;transform:translateY(-2vh)}
+.envelope-caption{font-family:'Noto Nastaliq Urdu',serif;color:#967746;font-size:clamp(23px,6vw,30px);margin:0 0 26px;line-height:2}
+.envelope-hint{font-size:12px;color:#8b8175;margin:24px 0 0;letter-spacing:.2px}
+.envelope{height:245px;width:100%;position:relative;perspective:1000px;cursor:pointer;filter:drop-shadow(0 18px 22px #6c4b271c);outline:none}
+.envelope-back{position:absolute;inset:0;background:linear-gradient(145deg,#fffefa,#f1e8da);border:1px solid #c8ae82;border-radius:5px}
+.envelope-letter{position:absolute;left:8%;width:84%;height:88%;bottom:5%;z-index:2;background:linear-gradient(160deg,#fffefa,#faf4e9);border:1px solid #d6c39f;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform 1.25s cubic-bezier(.2,.75,.2,1);box-shadow:0 2px 8px #72552b12}
+.envelope-letter:before{content:"";position:absolute;inset:7px;border:1px solid #e6d9c2}
+.envelope-letter strong{font-family:'Noto Nastaliq Urdu',serif;font-size:30px;font-weight:500;color:#ad8950;line-height:2}
+.envelope-letter small{font-size:10px;color:#9b8b73;letter-spacing:1px}
+.envelope-front{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:5px}
+.envelope-front:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#f8f0e4,#eee1ce);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);border:1px solid #c8ae82}
+.envelope-front:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#e9d9c2,#fff9ee);clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.envelope-flap{position:absolute;left:0;top:0;width:100%;height:58%;z-index:4;background:linear-gradient(145deg,#fffaf0,#eadcc7);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1s cubic-bezier(.2,.7,.2,1);backface-visibility:visible}
+.envelope-flap:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 96%);border-top:1px solid #c8ae82}
+.envelope-seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e7d2a4,#b58d4e 72%);color:#fff8e9;border:1px solid #a77d3f;box-shadow:0 2px 7px #8b683c44;font-family:Georgia,serif;font-size:19px;transition:opacity .35s ease,transform .5s ease}
+.envelope-ornament{position:absolute;z-index:6;top:12px;color:#b38d58;font-size:22px;opacity:.9}
+.envelope-ornament.left{left:15px}.envelope-ornament.right{right:15px}
+.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .envelope-letter{transform:translateY(-68%);transition-delay:.35s}
+.envelope.open .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.envelope:focus-visible{outline:2px solid #b58d4e;outline-offset:8px}
+.envelope-rose{position:absolute;bottom:5%;font-size:26px;opacity:.78;filter:drop-shadow(0 2px 2px #8c4e4430)}
+.envelope-rose.r1{left:-8%;transform:rotate(-25deg)}.envelope-rose.r2{right:-8%;transform:rotate(25deg)}
+@media(max-height:650px){.envelope{height:195px}.envelope-stage{transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-letter,.envelope-intro,.page,.actions{transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
+
+<div class="envelope-intro" id="envelopeIntro">
+  <div class="envelope-stage">
+    <p class="envelope-caption">دعوتید به آغاز یک قصه عاشقانه</p>
+    <div class="envelope-rose r1" aria-hidden="true">🌹</div><div class="envelope-rose r2" aria-hidden="true">🌹</div>
+    <div class="envelope" id="weddingEnvelope" role="button" tabindex="0" aria-label="برای باز کردن پاکت دعوت‌نامه ضربه بزنید">
+      <div class="envelope-back"></div>
+      <div class="envelope-letter"><small>با عشق تقدیم می‌شود به</small><strong>نادیا و مجتبی</strong><small>دعوت‌نامه جشن پیوند</small></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">N&nbsp;♥&nbsp;M</div>
+      <span class="envelope-ornament left">✿</span><span class="envelope-ornament right">✿</span>
+    </div>
+    <p class="envelope-hint">برای باز کردن پاکت، روی آن ضربه بزنید</p>
+  </div>
+</div>
+
 <main class="page" id="top">
 <section class="cover" aria-label="روی کارت دعوت">
 <p class="script-title">تو مرا جان و جهانی</p>
@@ -89,6 +140,9 @@ body{margin:0;background:#e9e9e7;color:var(--ink);font-family:Vazirmatn,sans-ser
 </nav>
 <audio id="weddingMusic" src="01953130-efc0-11f1-9d91-edf6a5721c45_9.mp3" preload="auto" autoplay playsinline loop></audio>
 <script>
+
+(()=>{const env=document.getElementById('weddingEnvelope');const intro=document.getElementById('envelopeIntro');if(!env||!intro)return;let opened=false;const open=()=>{if(opened)return;opened=true;env.classList.add('open');env.setAttribute('aria-label','پاکت دعوت‌نامه باز شد');setTimeout(()=>{document.body.classList.add('invitation-open');intro.classList.add('done');setTimeout(()=>intro.remove(),1100);},1750);};env.addEventListener('click',open);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});})();
+
 (()=>{const audio=document.getElementById('weddingMusic');if(!audio)return;audio.volume=1;audio.muted=false;audio.preload='auto';audio.load();const playFromGesture=()=>{audio.muted=false;audio.volume=1;const result=audio.play();if(result&&result.catch)result.catch(()=>{});};const events=['pointerdown','pointerup','touchend','click','keydown'];events.forEach(name=>{window.addEventListener(name,playFromGesture,{capture:true,passive:true});});document.addEventListener('visibilitychange',()=>{if(!document.hidden)playFromGesture();});})();
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<17;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(12+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*22)+'s';p.style.setProperty('--drift',(Math.random()*90-45)+'px');document.body.appendChild(p)}})();
 </script>
