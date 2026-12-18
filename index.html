@@ -17,6 +17,7 @@ body{margin:0;background:#eae7e1;color:var(--ink);font-family:Vazirmatn,sans-ser
 .page{width:min(100%,540px);margin:auto;min-height:100vh;background:linear-gradient(145deg,#fff 0%,var(--ivory) 55%,#f6f1e9 100%);box-shadow:0 18px 60px #44352220;position:relative;overflow:hidden}
 .page:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff80 48%,transparent 65%);z-index:0}
 .cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:65px 26px 105px;position:relative;border-bottom:1px solid var(--line)}
+.cover{background-image:linear-gradient(#fffefa70,#fffefa70),url('assets/pages-sprite.webp');background-size:100% 100%,100% 500%;background-position:center,center 0%;background-repeat:no-repeat}
 .cover:before{content:"";position:absolute;inset:17px;border:1px solid #c9ad7d;pointer-events:none}
 .cover:after{content:"❧";position:absolute;top:21px;color:var(--gold);font:28px Georgia,serif}
 .script-title,.couple-names,.section h2,.envelope-caption,.envelope-letter strong,.rsvp-card h3{font-family:"Noto Nastaliq Urdu",serif;font-weight:500}
@@ -29,6 +30,8 @@ body{margin:0;background:#eae7e1;color:var(--ink);font-family:Vazirmatn,sans-ser
 .scroll-hint{position:absolute;bottom:30px;font-size:11px;color:#9a866d}
 .scroll-hint:after{content:"⌄";display:block;font-size:23px}
 .section{min-height:74svh;margin:16px 12px;padding:76px 25px 94px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;border:1px solid #dfd1bb;background:linear-gradient(145deg,#fff 0%,#fffefa 58%,#f8f4ed 100%);box-shadow:0 7px 22px #51432d0b}
+.section{background-image:linear-gradient(#fffefaeb,#fffefaeb),url('assets/pages-sprite.webp');background-size:100% 100%,100% 500%;background-repeat:no-repeat;background-position:center,center 25%}
+#poetry{background-position:center,center 50%}#details{background-position:center,center 75%}#venue{background-position:center,center 100%}
 .section:before{content:"";position:absolute;inset:8px;border:1px solid #eee6da;pointer-events:none}
 .section:after{content:"❦";position:absolute;bottom:16px;color:#b79660;font-size:21px}
 .section h2{font-size:clamp(27px,6.5vw,35px);line-height:2.1;color:#987447;margin:0 0 12px}
