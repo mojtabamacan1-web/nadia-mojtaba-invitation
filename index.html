@@ -263,6 +263,85 @@ body{background-image:radial-gradient(#ffffff70 .8px,transparent .8px)!important
 .envelope-front:after{background:linear-gradient(35deg,#eeeae5,#fff 50%,#f2efeb)!important}
 .envelope-flap{background:linear-gradient(155deg,#fff 0%,#f7f5f1 58%,#ece8e2 100%)!important}
 
+
+/* REAL PAPER STATIONERY — tactile pearl stock, dimensional folds and natural studio shadows */
+.envelope-intro{
+  background:
+    radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f7f5f0 48%,#e5e0d8 100%)!important;
+}
+.envelope-stage{width:min(88vw,430px)!important;perspective:1500px;filter:drop-shadow(0 22px 26px #44372820)}
+.envelope-caption{color:#82745f!important;text-shadow:0 1px 0 #fff,0 2px 8px #fff8}
+.envelope{
+  height:clamp(215px,61vw,285px)!important;
+  border-radius:3px;
+  transform:rotate(-1.2deg);
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 25px 22px #51412e28)!important;
+  transition:transform .7s ease;
+}
+.envelope:hover{transform:rotate(0deg) translateY(-3px)}
+.envelope-back{
+  border:1px solid #d5d0c7!important;
+  border-radius:3px!important;
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
+    linear-gradient(135deg,#fff 0%,#f7f6f2 42%,#eeece7 100%)!important;
+  background-size:180px 180px,100% 100%!important;
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -2px 5px #aaa19730,
+    inset 0 0 0 5px #ffffffa8,
+    inset 0 0 0 6px #d9d4cc,
+    0 2px 5px #51412e22!important;
+}
+.envelope-back:before{inset:10px!important;border-color:#e4dfd7!important;box-shadow:inset 0 0 12px #fff8}
+.envelope-letter{
+  left:7%!important;width:86%!important;height:91%!important;bottom:3%!important;
+  border:1px solid #d8d2c8!important;
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"),
+    linear-gradient(145deg,#fff 0%,#fbfaf7 56%,#f0ede7 100%)!important;
+  background-size:160px 160px,100% 100%!important;
+  box-shadow:0 8px 18px #50412d2b,inset 0 1px 0 #fff,inset 0 -1px 2px #c9c1b6!important;
+  transform:translateY(0) translateZ(2px);
+}
+.envelope-letter:before{inset:9px!important;border-color:#e4ded5!important;box-shadow:inset 0 0 16px #fff9}
+.envelope-letter strong{color:#9a8056!important;text-shadow:0 1px #fff,0 1px 1px #8b744b30!important}
+.envelope-front{border-radius:3px!important}
+.envelope-front:before{
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"),
+    linear-gradient(145deg,#fff 0%,#f5f3ee 50%,#eae6df 100%)!important;
+  background-size:180px 180px,100% 100%!important;
+  filter:drop-shadow(0 -2px 2px #fff) drop-shadow(0 2px 2px #9b9185a0);
+}
+.envelope-front:after{
+  background:
+    linear-gradient(35deg,#e8e4dd 0%,#fff 48%,#e9e5de 100%)!important;
+  filter:drop-shadow(0 -1px 1px #bdb5aa80);
+}
+.envelope-flap{
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E"),
+    linear-gradient(155deg,#fff 0%,#f8f7f3 55%,#e9e5de 100%)!important;
+  background-size:180px 180px,100% 100%!important;
+  transform-origin:50% 0!important;
+  box-shadow:inset 0 1px 0 #fff, inset 0 -2px 3px #a59b8c40;
+  transition:transform 1.15s cubic-bezier(.2,.72,.18,1)!important;
+}
+.envelope-flap:after{top:auto!important;bottom:3px!important;left:8%!important;right:8%!important;background:linear-gradient(90deg,transparent,#aaa09265,transparent)!important}
+.envelope-seal{
+  width:61px!important;height:61px!important;
+  background:radial-gradient(circle at 30% 23%,#fff 0%,#e7e2d9 35%,#bdb4a6 78%,#8d8478 100%)!important;
+  border:1px solid #aaa195!important;color:#756c61!important;
+  text-shadow:0 1px #fff!important;
+  box-shadow:0 4px 10px #51412e55,inset 0 0 0 2px #ffffffb8,inset 0 0 0 4px #bcb3a6!important;
+}
+.envelope.open .envelope-letter{transform:translateY(-76%) translateZ(4px)!important;transition:transform 1.35s cubic-bezier(.18,.72,.2,1) .25s!important}
+.envelope.open .envelope-flap{transform:rotateX(180deg)!important}
+.envelope-hint{color:#82796e!important;letter-spacing:.35px}
+@media(max-height:650px){.envelope{height:190px!important}}
+
 </style>
 </head>
 <body>
