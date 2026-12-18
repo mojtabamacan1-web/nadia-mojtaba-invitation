@@ -74,7 +74,7 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
 .envelope-flap{position:absolute;left:0;top:0;width:100%;height:59%;z-index:4;background:linear-gradient(155deg,#fff 0%,#f7f5f0 58%,#ebe7e0 100%);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1s cubic-bezier(.2,.7,.2,1);backface-visibility:visible}
 .envelope-seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:61px;height:61px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 23%,#fff 0%,#e6e1d8 38%,#bdb4a6 82%);border:1px solid #aaa195;color:#756c61;box-shadow:0 4px 10px #51412e45,inset 0 0 0 3px #ffffffb8;font:17px Georgia,serif;transition:opacity .35s,transform .5s}
 .envelope.open{transform:scale(1.035);filter:drop-shadow(0 28px 30px #51412e35)}.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .envelope-letter{transform:translateY(-76%);transition-delay:.25s}
+.envelope.open .envelope-letter{z-index:6;transform:translateY(-66%);transition-delay:.25s;box-shadow:0 16px 30px #50412d30}
 .envelope.open .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
 .envelope:focus-visible{outline:2px solid #b58d4e;outline-offset:8px}
 .envelope-back,.envelope-letter,.envelope-front,.envelope-flap,.envelope-seal{display:block}.envelope-rose{position:absolute;bottom:3%;font-size:34px;filter:drop-shadow(0 4px 4px #8c4e4430)}
