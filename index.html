@@ -104,6 +104,42 @@ body:not(.invitation-open) .page,body:not(.invitation-open) .actions{opacity:0;v
 .rsvp-status{min-height:24px;margin-top:12px!important;color:#8b6a37!important}
 .rsvp-honey{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 
+
+/* Luxury editorial wedding-journal art direction */
+:root{--paper:#fbf7ef;--ink:#30251d;--muted:#8a7762;--line:#c6a875;--rose:#a97872}
+body{background:#e5ded2;color:var(--ink);background-image:radial-gradient(#9b80551a .7px,transparent .7px);background-size:5px 5px}
+.page{width:min(100%,560px);background:linear-gradient(180deg,#fffdf8 0%,#f8f2e8 100%);box-shadow:0 24px 80px #49351f26;border-left:1px solid #d5c4a8;border-right:1px solid #d5c4a8}
+.page:before{background:linear-gradient(115deg,transparent 0 34%,#fff9 50%,transparent 72%);z-index:0}
+.cover{min-height:100svh;padding:72px 30px 112px;border-bottom:1px solid #d9c8a9}
+.cover:before{content:"";position:absolute;inset:20px;border:1px solid #c5a36d;pointer-events:none}
+.cover:after{content:"WEDDING JOURNAL  •  NADIA & MOJTABA";position:absolute;top:38px;left:0;right:0;font:10px Georgia,serif;letter-spacing:2px;color:#a78a5b}
+.script-title{font-size:clamp(29px,7vw,39px);color:#8e7048;line-height:2.25;margin-top:22px}
+.couple-art{width:min(86%,370px);padding:10px;margin:6px auto 12px;border:1px solid #c6a875;background:#fffaf0;box-shadow:0 12px 30px #6c4b2618}
+.couple-art:before{content:"";position:absolute;inset:4px;border:1px solid #e4d4b8;pointer-events:none;z-index:3}
+.couple-art img{max-height:44svh;object-fit:contain}
+.couple-names{color:#8b6a3e;font-size:clamp(37px,9vw,50px);margin-top:5px}
+.small-line{font-size:11px;letter-spacing:1.6px;color:#8c7963}
+.scroll-hint{color:#a18a69}
+.section{min-height:78svh;margin:18px 12px;padding:82px 28px 105px;background:linear-gradient(145deg,#fffdf9,#f8f1e5);border:1px solid #d6c5a8;box-shadow:0 10px 26px #49351f0b}
+.section:before{inset:9px;border:1px solid #e4d6bf}
+.section:after{content:"✧";position:absolute;bottom:28px;left:0;right:0;color:#b2925d;font-size:17px}
+.section h2{color:#8b6a43;font-size:clamp(27px,6.5vw,36px);margin-bottom:20px}
+.section p{color:#665747;font-size:14px;line-height:2.7}
+.flower-divider{color:#ad8a57}
+.detail-box{background:#fffdf8;border:1px solid #c9ad7e;box-shadow:0 5px 18px #74552c0b;padding:25px 18px}
+.detail-box:before{border-color:#e8dcc8}
+.detail-label{color:#9a866d!important;letter-spacing:.5px}
+.detail-value{color:#443326!important}
+.venue{color:#8b6a43!important}
+#poetry p{font-family:'Noto Nastaliq Urdu',serif;font-size:19px;line-height:2.8;color:#765c43;margin:13px 0}
+#poetry p+p{border-top:1px solid #e6d9c4;padding-top:15px}
+.actions{width:min(88%,340px);gap:18px}
+.nav-btn{width:45px;height:45px;border:1px solid #c9ae80;background:#fffaf1;color:#8b6a43;box-shadow:0 6px 18px #49351f20}
+.rsvp-button{border-color:#b3925e;background:linear-gradient(135deg,#fffaf0,#eadcc3);color:#77562f;letter-spacing:.2px}
+.rsvp-card{background:linear-gradient(145deg,#fffdf8,#f4ead9);border-color:#bda071}
+@media(min-width:560px){.section{margin:24px 18px}.cover{min-height:780px}}
+@media(max-width:390px){.section{margin:12px 8px;padding-left:22px;padding-right:22px}.cover:before{inset:13px}}
+
 </style>
 </head>
 <body>
